@@ -1,4 +1,4 @@
-import { cleanTitle, formatTime, getDetails, getVideoId } from './youtube.js';
+import { cleanTitle, formatTime, getDetails, getVideoId, thumbnailUrl } from './youtube.js';
 
 const PARALLEL_LOADS = 4;
 const $ = (id) => document.getElementById(id);
@@ -54,12 +54,14 @@ function saveCache() {
 function createRow(tabId) {
   const item = document.createElement('li');
   const open = document.createElement('button');
+  const thumbnail = document.createElement('span');
   const text = document.createElement('span');
   const title = document.createElement('span');
   const channel = document.createElement('span');
   const length = document.createElement('span');
   const close = document.createElement('button');
   open.className = 'open';
+  thumbnail.className = 'thumbnail';
   text.className = 'text';
   title.className = 'title';
   channel.className = 'channel';
@@ -68,7 +70,7 @@ function createRow(tabId) {
   close.textContent = '×';
   close.title = 'Zamknij zakładkę';
   text.append(title, channel);
-  open.append(text, length);
+  open.append(thumbnail, text, length);
   item.append(open, close);
 
   open.addEventListener('click', async () => {
@@ -81,7 +83,7 @@ function createRow(tabId) {
     next?.querySelector('.close').focus();
     chrome.tabs.remove(tabId);
   });
-  return { item, title, channel, length, close };
+  return { item, thumbnail, title, channel, length, close };
 }
 
 function titleOf(tab) {
@@ -132,6 +134,7 @@ function render() {
     const row = rows.get(tab.id);
     const known = details.get(videoId);
     const title = titleOf(tab);
+    row.thumbnail.style.backgroundImage = `url(${thumbnailUrl(videoId)})`;
     row.title.textContent = title;
     row.title.title = title;
     row.channel.textContent = known?.channel ?? '';

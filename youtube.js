@@ -12,6 +12,10 @@ export function getVideoId(address) {
   return VIDEO_ID.test(id ?? '') ? id : null;
 }
 
+export function thumbnailUrl(videoId) {
+  return `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`;
+}
+
 /** Usuwa z tytułu zakładki licznik powiadomień i dopisek „- YouTube”. */
 export function cleanTitle(title = '') {
   return title.replace(/^\(\d+\+?\)\s*/, '').replace(/\s+- YouTube( Music)?$/, '').trim();

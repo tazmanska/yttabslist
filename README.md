@@ -2,7 +2,7 @@
 
 Rozszerzenie do Chrome. Po kliknięciu ikony pokazuje otwarte zakładki z filmami YouTube ze wszystkich okien:
 
-- tytuł, kanał i długość każdego filmu,
+- miniaturkę, tytuł, kanał i długość każdego filmu,
 - kliknięcie w tytuł przenosi do zakładki,
 - przycisk × zamyka zakładkę,
 - listę można sortować po tytule lub długości, a ponowne kliknięcie odwraca kolejność,
@@ -21,4 +21,4 @@ Po zmianie plików kliknij ikonę odświeżania na karcie rozszerzenia.
 
 ## Skąd są długość i nazwa kanału
 
-Z odtwarzacza w otwartej zakładce. Jeśli zakładka jest uśpiona, rozszerzenie pobiera stronę filmu z youtube.com, bez budzenia zakładki. Długości i nazwy kanałów otwartych filmów są zapamiętywane lokalnie w przeglądarce. Nic nie jest wysyłane poza YouTube.
+Z odtwarzacza w otwartej zakładce. Jeśli zakładka jest uśpiona, rozszerzenie pobiera stronę filmu z youtube.com, bez budzenia zakładki. Długości i nazwy kanałów otwartych filmów są zapamiętywane lokalnie w przeglądarce. Miniaturki pochodzą z i.ytimg.com, serwera obrazów YouTube. Nic nie jest wysyłane poza YouTube.

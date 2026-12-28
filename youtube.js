@@ -24,7 +24,7 @@ export function formatTime(seconds) {
   return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
 }
 
-/** Zwraca { seconds, live } albo null, gdy długości nie udało się ustalić. */
+/** Zwraca { seconds, live, channel } albo null, gdy długości nie udało się ustalić. */
 export async function getDetails(tab, videoId) {
   // Uśpionej zakładki nie da się odpytać bez wczytania jej od nowa.
   const fromTab = tab.discarded || tab.status !== 'complete' ? null : await readFromTab(tab.id, videoId);
@@ -41,7 +41,11 @@ async function readFromTab(tabId, videoId) {
       for (const player of document.querySelectorAll('#movie_player, #shorts-player')) {
         const details = player.getPlayerResponse?.()?.videoDetails;
         if (details?.videoId === id) {
-          return { seconds: Number(details.lengthSeconds), live: Boolean(details.isLive || details.isUpcoming) };
+          return {
+            seconds: Number(details.lengthSeconds),
+            live: Boolean(details.isLive || details.isUpcoming),
+            channel: details.author ?? '',
+          };
         }
       }
       return null;
@@ -71,6 +75,7 @@ export function parseWatchPage(html, videoId) {
   return valid({
     seconds: Number(details.match(/"lengthSeconds":"(\d+)"/)?.[1]),
     live: /"(isLive|isUpcoming)":true/.test(details),
+    channel: JSON.parse(details.match(/"author":("(?:[^"\\]|\\.)*")/)?.[1] ?? '""'),
   });
 }
 

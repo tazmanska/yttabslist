@@ -3,7 +3,7 @@ import { cleanTitle, formatTime, getDetails, getVideoId } from './youtube.js';
 const PARALLEL_LOADS = 4;
 const $ = (id) => document.getElementById(id);
 
-const details = new Map(); // videoId -> { seconds, live }, null = nie udało się ustalić
+const details = new Map(); // videoId -> { seconds, live, channel }, null = nie udało się ustalić
 const rows = new Map(); // tabId -> elementy wiersza
 const queue = [];
 const queued = new Set();
@@ -41,29 +41,34 @@ function loadNext() {
   }
 }
 
-/** Zapamiętuje długości tylko dla otwartych filmów, więc pamięć nie rośnie bez końca. */
+/** Zapamiętuje dane tylko dla otwartych filmów, więc pamięć nie rośnie bez końca. */
 function saveCache() {
-  const lengths = {};
+  const videos = {};
   for (const { videoId } of entries) {
     const known = details.get(videoId);
-    if (known && !known.live) lengths[videoId] = known.seconds;
+    if (known && !known.live) videos[videoId] = known;
   }
-  chrome.storage.local.set({ lengths });
+  chrome.storage.local.set({ videos });
 }
 
 function createRow(tabId) {
   const item = document.createElement('li');
   const open = document.createElement('button');
+  const text = document.createElement('span');
   const title = document.createElement('span');
+  const channel = document.createElement('span');
   const length = document.createElement('span');
   const close = document.createElement('button');
   open.className = 'open';
+  text.className = 'text';
   title.className = 'title';
+  channel.className = 'channel';
   length.className = 'length';
   close.className = 'close';
   close.textContent = '×';
   close.title = 'Zamknij zakładkę';
-  open.append(title, length);
+  text.append(title, channel);
+  open.append(text, length);
   item.append(open, close);
 
   open.addEventListener('click', async () => {
@@ -76,7 +81,7 @@ function createRow(tabId) {
     next?.querySelector('.close').focus();
     chrome.tabs.remove(tabId);
   });
-  return { item, title, length, close };
+  return { item, title, channel, length, close };
 }
 
 function titleOf(tab) {
@@ -129,6 +134,7 @@ function render() {
     const title = titleOf(tab);
     row.title.textContent = title;
     row.title.title = title;
+    row.channel.textContent = known?.channel ?? '';
     row.close.setAttribute('aria-label', `Zamknij zakładkę: ${title}`);
 
     if (known === undefined) {
@@ -172,10 +178,11 @@ $('sort').addEventListener('click', ({ target }) => {
   render();
 });
 
-const { lengths = {}, sort: savedSort } = await chrome.storage.local.get(['lengths', 'sort']);
+const { videos = {}, sort: savedSort } = await chrome.storage.local.get(['videos', 'sort']);
 if (savedSort) sort = savedSort;
 renderSort();
-for (const [videoId, seconds] of Object.entries(lengths)) details.set(videoId, { seconds, live: false });
+for (const [videoId, known] of Object.entries(videos)) details.set(videoId, known);
+chrome.storage.local.remove('lengths'); // zapis z wersji 1.1 i starszych
 
 for (const event of ['onUpdated', 'onRemoved', 'onMoved', 'onAttached', 'onReplaced']) {
   chrome.tabs[event].addListener(refresh);

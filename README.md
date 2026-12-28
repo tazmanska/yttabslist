@@ -1,0 +1,23 @@
+# Lista zakładek YouTube
+
+Rozszerzenie do Chrome. Po kliknięciu ikony pokazuje otwarte zakładki z filmami YouTube ze wszystkich okien:
+
+- tytuł i długość każdego filmu,
+- kliknięcie w tytuł przenosi do zakładki,
+- przycisk × zamyka zakładkę,
+- u góry widać łączny czas wszystkich filmów.
+
+Obsługiwane są zwykłe filmy, Shorts, transmisje i YouTube Music. Transmisje na żywo nie wliczają się do sumy. Film otwarty w dwóch zakładkach liczy się dwa razy.
+
+## Instalacja
+
+1. Otwórz `chrome://extensions`.
+2. Włącz **Tryb dewelopera** (prawy górny róg).
+3. Kliknij **Załaduj rozpakowane** i wskaż ten folder.
+4. Przypnij rozszerzenie: ikona puzzla na pasku, potem pinezka.
+
+Po zmianie plików kliknij ikonę odświeżania na karcie rozszerzenia.
+
+## Skąd jest długość filmu
+
+Z odtwarzacza w otwartej zakładce. Jeśli zakładka jest uśpiona, rozszerzenie pobiera stronę filmu z youtube.com, bez budzenia zakładki. Długości otwartych filmów są zapamiętywane lokalnie w przeglądarce. Nic nie jest wysyłane poza YouTube.

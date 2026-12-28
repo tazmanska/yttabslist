@@ -4,7 +4,8 @@
   --text: light-dark(#1b1c1e, #ececed);
   --muted: light-dark(#5f6368, #a3a7ad);
   --line: light-dark(#e3e5e8, #34363a);
-  --hover: light-dark(#f1f3f5, #2a2c2f);
+  --stripe: light-dark(#f3f4f6, #26282b);
+  --hover: light-dark(#e6e9ed, #313438);
   --accent: light-dark(#b3261e, #ff8a80);
 }
 
@@ -47,6 +48,7 @@ h1 { font-size: 14px; font-weight: 600; }
 
 ul { margin: 0; padding: 6px 0; list-style: none; }
 li { display: flex; align-items: center; padding-right: 8px; }
+li:nth-child(even) { background: var(--stripe); }
 li:hover { background: var(--hover); }
 
 button {

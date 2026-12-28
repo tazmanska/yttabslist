@@ -7,7 +7,9 @@ const details = new Map(); // videoId -> { seconds, live }, null = nie udało si
 const rows = new Map(); // tabId -> elementy wiersza
 const queue = [];
 const queued = new Set();
+const collator = new Intl.Collator('pl', { numeric: true, sensitivity: 'base' });
 let entries = [];
+let sort = { key: 'tabs', descending: false };
 let running = 0;
 
 async function refresh() {
@@ -77,6 +79,37 @@ function createRow(tabId) {
   return { item, title, length, close };
 }
 
+function titleOf(tab) {
+  return cleanTitle(tab.title) || tab.url;
+}
+
+function sortedEntries() {
+  const direction = sort.descending ? -1 : 1;
+  if (sort.key === 'title') {
+    return entries.toSorted((a, b) => direction * collator.compare(titleOf(a.tab), titleOf(b.tab)));
+  }
+  if (sort.key === 'length') {
+    // Transmisje i filmy bez znanej długości zawsze na końcu, w obu kierunkach.
+    const seconds = ({ videoId }) => details.get(videoId)?.live ? undefined : details.get(videoId)?.seconds;
+    return entries.toSorted((a, b) => {
+      const [x, y] = [seconds(a), seconds(b)];
+      if (x === undefined || y === undefined) return (x === undefined) - (y === undefined);
+      return direction * (x - y);
+    });
+  }
+  return entries;
+}
+
+function renderSort() {
+  for (const button of $('sort').children) {
+    const active = button.dataset.key === sort.key;
+    const label = button.textContent.replace(/ [↑↓]$/, '');
+    const arrow = active && sort.key !== 'tabs' ? (sort.descending ? ' ↓' : ' ↑') : '';
+    button.textContent = label + arrow;
+    button.setAttribute('aria-pressed', active);
+  }
+}
+
 function render() {
   const openIds = new Set(entries.map(({ tab }) => tab.id));
   for (const [tabId, row] of rows) {
@@ -89,11 +122,11 @@ function render() {
   let live = 0;
   let unknown = 0;
   let loading = 0;
-  entries.forEach(({ tab, videoId }, index) => {
+  sortedEntries().forEach(({ tab, videoId }, index) => {
     if (!rows.has(tab.id)) rows.set(tab.id, createRow(tab.id));
     const row = rows.get(tab.id);
     const known = details.get(videoId);
-    const title = cleanTitle(tab.title) || tab.url;
+    const title = titleOf(tab);
     row.title.textContent = title;
     row.title.title = title;
     row.close.setAttribute('aria-label', `Zamknij zakładkę: ${title}`);
@@ -121,6 +154,7 @@ function render() {
   $('note').textContent = `Poza sumą: ${skipped.join(', ')}.`;
   $('note').hidden = !skipped.length;
   $('empty').hidden = entries.length > 0;
+  $('sort').hidden = entries.length < 2;
 }
 
 function countLabel(count) {
@@ -128,7 +162,19 @@ function countLabel(count) {
   return `${count} ${forms[new Intl.PluralRules('pl').select(count)] ?? 'zakładek'}`;
 }
 
-const { lengths = {} } = await chrome.storage.local.get('lengths');
+$('sort').addEventListener('click', ({ target }) => {
+  const { key } = target.dataset;
+  if (!key) return;
+  // Ponowne kliknięcie tego samego kryterium odwraca kolejność.
+  sort = { key, descending: key !== 'tabs' && key === sort.key && !sort.descending };
+  chrome.storage.local.set({ sort });
+  renderSort();
+  render();
+});
+
+const { lengths = {}, sort: savedSort } = await chrome.storage.local.get(['lengths', 'sort']);
+if (savedSort) sort = savedSort;
+renderSort();
 for (const [videoId, seconds] of Object.entries(lengths)) details.set(videoId, { seconds, live: false });
 
 for (const event of ['onUpdated', 'onRemoved', 'onMoved', 'onAttached', 'onReplaced']) {

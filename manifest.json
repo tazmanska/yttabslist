@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Lista zakładek YouTube",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Pokazuje otwarte zakładki z filmami YouTube, długość każdego filmu i ich łączny czas.",
   "minimum_chrome_version": "123",
   "permissions": ["scripting", "storage"],

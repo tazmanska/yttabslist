@@ -8,11 +8,18 @@
 </head>
 <body>
   <header>
-    <div>
-      <h1>Łączny czas</h1>
-      <p id="count"></p>
+    <div class="summary">
+      <div>
+        <h1>Łączny czas</h1>
+        <p id="count"></p>
+      </div>
+      <output id="total"></output>
     </div>
-    <output id="total"></output>
+    <div id="sort" role="group" aria-label="Sortowanie">
+      <button data-key="tabs">Kolejność zakładek</button>
+      <button data-key="title">Tytuł</button>
+      <button data-key="length">Długość</button>
+    </div>
   </header>
   <p id="note" hidden></p>
   <ul id="list"></ul>

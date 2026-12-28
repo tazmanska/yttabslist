@@ -5,6 +5,7 @@ Rozszerzenie do Chrome. Po kliknięciu ikony pokazuje otwarte zakładki z filmam
 - tytuł i długość każdego filmu,
 - kliknięcie w tytuł przenosi do zakładki,
 - przycisk × zamyka zakładkę,
+- listę można sortować po tytule lub długości, a ponowne kliknięcie odwraca kolejność,
 - u góry widać łączny czas wszystkich filmów.
 
 Obsługiwane są zwykłe filmy, Shorts, transmisje i YouTube Music. Transmisje na żywo nie wliczają się do sumy. Film otwarty w dwóch zakładkach liczy się dwa razy.

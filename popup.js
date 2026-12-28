@@ -22,6 +22,7 @@ async function refresh() {
     queued.add(entry.videoId);
     queue.push(entry);
   }
+  saveCache();
   render();
   loadNext();
 }
@@ -181,7 +182,17 @@ $('sort').addEventListener('click', ({ target }) => {
   render();
 });
 
-const { videos = {}, sort: savedSort } = await chrome.storage.local.get(['videos', 'sort']);
+/** Zasady Chrome Web Store wymagają zgody, zanim rozszerzenie odczyta dane zakładek. */
+async function askConsent() {
+  $('consent').hidden = false;
+  await new Promise((resolve) => $('agree').addEventListener('click', resolve, { once: true }));
+  await chrome.storage.local.set({ consent: true });
+  $('consent').hidden = true;
+}
+
+const { videos = {}, sort: savedSort, consent } = await chrome.storage.local.get(['videos', 'sort', 'consent']);
+if (!consent) await askConsent();
+$('app').hidden = false;
 if (savedSort) sort = savedSort;
 renderSort();
 for (const [videoId, known] of Object.entries(videos)) details.set(videoId, known);

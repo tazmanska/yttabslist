@@ -1,4 +1,4 @@
-# Lista zakładek YouTube
+# Lista zakładek z filmami
 
 Rozszerzenie do Chrome. Po kliknięciu ikony pokazuje otwarte zakładki z filmami YouTube ze wszystkich okien:
 
@@ -21,4 +21,4 @@ Po zmianie plików kliknij ikonę odświeżania na karcie rozszerzenia.
 
 ## Skąd są długość i nazwa kanału
 
-Z odtwarzacza w otwartej zakładce. Jeśli zakładka jest uśpiona, rozszerzenie pobiera stronę filmu z youtube.com, bez budzenia zakładki. Długości i nazwy kanałów otwartych filmów są zapamiętywane lokalnie w przeglądarce. Miniaturki pochodzą z i.ytimg.com, serwera obrazów YouTube. Nic nie jest wysyłane poza YouTube.
+Z odtwarzacza w otwartej zakładce. Jeśli zakładka jest uśpiona, rozszerzenie pobiera stronę filmu z youtube.com, bez budzenia zakładki. Długości i nazwy kanałów otwartych filmów są zapamiętywane lokalnie w przeglądarce. Miniaturki pochodzą z i.ytimg.com, serwera obrazów YouTube. Nic nie jest wysyłane poza YouTube. Przy pierwszym otwarciu rozszerzenie prosi o zgodę na odczyt tych danych. Szczegóły są w [polityce prywatności](PRIVACY.md).

@@ -46,6 +46,13 @@ h1 { font-size: 14px; font-weight: 600; }
 #total { font-size: 26px; font-weight: 600; }
 #total, .length { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
+#consent { padding: 16px; }
+#consent h1 { font-size: 16px; }
+#consent p { margin-top: 8px; }
+#consent a { color: var(--muted); }
+.actions { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
+#agree { padding: 8px 16px; border-radius: 6px; background: var(--text); color: var(--bg); font-weight: 600; }
+
 ul { margin: 0; padding: 6px 0; list-style: none; }
 li { display: flex; align-items: center; padding-right: 8px; }
 li:nth-child(even) { background: var(--stripe); }

@@ -2,27 +2,38 @@
 <html lang="pl">
 <head>
   <meta charset="utf-8">
-  <title>Lista zakładek YouTube</title>
+  <title>Lista zakładek z filmami</title>
   <link rel="stylesheet" href="popup.css">
   <script type="module" src="popup.js"></script>
 </head>
 <body>
-  <header>
-    <div class="summary">
-      <div>
-        <h1>Łączny czas</h1>
-        <p id="count"></p>
+  <section id="consent" hidden>
+    <h1>Zanim zobaczysz listę</h1>
+    <p>Rozszerzenie odczytuje adresy i tytuły otwartych zakładek YouTube oraz długość, status transmisji i kanał filmów. Potrzebuje ich, żeby pokazać listę i łączny czas.</p>
+    <p>Dane filmów i wybrane sortowanie zapisuje tylko w tej przeglądarce. Miniaturki i brakujące dane pobiera z serwerów YouTube (Google). Autor rozszerzenia nie otrzymuje żadnych danych.</p>
+    <div class="actions">
+      <button id="agree">Zgadzam się, pokaż listę</button>
+      <a href="https://github.com/tazmanska/yttabslist/blob/main/PRIVACY.md" target="_blank" rel="noopener">Polityka prywatności</a>
+    </div>
+  </section>
+  <main id="app" hidden>
+    <header>
+      <div class="summary">
+        <div>
+          <h1>Łączny czas</h1>
+          <p id="count"></p>
+        </div>
+        <output id="total"></output>
       </div>
-      <output id="total"></output>
-    </div>
-    <div id="sort" role="group" aria-label="Sortowanie">
-      <button data-key="tabs">Kolejność zakładek</button>
-      <button data-key="title">Tytuł</button>
-      <button data-key="length">Długość</button>
-    </div>
-  </header>
-  <p id="note" hidden></p>
-  <ul id="list"></ul>
-  <p id="empty" hidden>Brak otwartych zakładek z filmami YouTube.</p>
+      <div id="sort" role="group" aria-label="Sortowanie">
+        <button data-key="tabs">Kolejność zakładek</button>
+        <button data-key="title">Tytuł</button>
+        <button data-key="length">Długość</button>
+      </div>
+    </header>
+    <p id="note" hidden></p>
+    <ul id="list"></ul>
+    <p id="empty" hidden>Brak otwartych zakładek z filmami YouTube.</p>
+  </main>
 </body>
 </html>
